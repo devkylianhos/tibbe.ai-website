@@ -16,6 +16,12 @@ export function Footer() {
             <div className="web-footer__brand">
               <a href="/#top" aria-label="Tibbe — homepage"><Logo /></a>
               <p>Websites en webshops die werken. Ook achter de schermen. Met automatisering en AI waar dat je bedrijf helpt.</p>
+              <address className="web-footer__company">
+                <strong>Tibbe</strong><br />
+                Parelweg 11<br />
+                1812 RS Alkmaar<br />
+                KvK 80015298
+              </address>
               <div className="web-footer__channels">
                 <a href={`mailto:${siteConfig.email}`} aria-label="E-mail Kylian"><Mail size={20} aria-hidden="true" /></a>
                 <a href={waLink()} aria-label="Neem contact op via WhatsApp"><MessageCircle size={20} aria-hidden="true" /></a>
