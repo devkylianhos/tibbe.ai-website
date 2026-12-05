@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Providers } from "@/components/Providers";
 import { CookieBanner } from "@/components/CookieBanner";
+import { ContactTracking } from "@/components/ContactTracking";
 import "@fontsource-variable/jetbrains-mono";
 import "@fontsource-variable/schibsted-grotesk";
 import "./globals.css";
@@ -35,6 +36,7 @@ export default function RootLayout({
       <body className="min-h-screen antialiased">
         <Providers>{children}</Providers>
         <CookieBanner />
+        <ContactTracking />
       </body>
     </html>
   );

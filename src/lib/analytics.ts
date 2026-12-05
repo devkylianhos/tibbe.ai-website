@@ -11,6 +11,15 @@ declare global {
 }
 
 let initialized = false;
+let hasConsent = false;
+
+export type ContactEvent = "contact_click" | "contact_draft_created" | "contact_email_open" | "contact_phone_click";
+
+/** Only fixed event names are accepted: never send form values or mailto URLs. */
+export function trackContactEvent(event: ContactEvent) {
+  if (typeof window === "undefined" || !hasConsent || !initialized) return;
+  window.gtag?.("event", event, { send_to: ANALYTICS_ID });
+}
 
 export function readAnalyticsConsent(): AnalyticsConsent | null {
   try {
@@ -35,6 +44,7 @@ function clearAnalyticsCookies() {
 
 export function applyAnalyticsConsent(consent: AnalyticsConsent | null) {
   const granted = consent === "granted";
+  hasConsent = granted;
   window["ga-disable-G-FKRY4F52YP"] = !granted;
   if (!granted) {
     window.gtag?.("consent", "update", { analytics_storage: "denied" });

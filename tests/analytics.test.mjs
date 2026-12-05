@@ -75,3 +75,25 @@ test("blocked browser storage defaults to no tracking but allows explicit consen
   api.saveAnalyticsConsent("granted");
   assert.equal(scripts.length, 1);
 });
+
+test("contact events require consent and stop immediately after revocation", () => {
+  const { api, window } = setup();
+  api.trackContactEvent("contact_click");
+  assert.equal(window.dataLayer, undefined);
+  api.saveAnalyticsConsent("granted");
+  api.trackContactEvent("contact_draft_created");
+  const events = () => window.dataLayer.map((args) => Array.from(args)).filter(([command]) => command === "event");
+  assert.equal(events().length, 1);
+  assert.equal(events()[0][1], "contact_draft_created");
+  assert.deepEqual(Object.keys(events()[0][2]), ["send_to"]);
+  api.saveAnalyticsConsent("denied");
+  api.trackContactEvent("contact_email_open");
+  assert.equal(events().length, 1);
+});
+
+test("contact tracking works with explicit session consent when storage is blocked", () => {
+  const { api, window } = setup({ blocked: true });
+  api.saveAnalyticsConsent("granted");
+  api.trackContactEvent("contact_email_open");
+  assert.equal(Array.from(window.dataLayer.at(-1))[1], "contact_email_open");
+});

@@ -6,6 +6,7 @@ import { ArrowUpRight, Check, X } from 'lucide-react'
 import { SectionLabel } from '../components/website/Primitives'
 import { siteConfig } from '../content/website'
 import { waLink } from '@/lib/site'
+import { trackContactEvent } from '@/lib/analytics'
 
 export function Contact() {
   const [draft, setDraft] = useState('')
@@ -18,6 +19,7 @@ export function Contact() {
     setDraft(
       `mailto:${siteConfig.email}?subject=${encodeURIComponent('Kennismaking — ' + (data.get('company') || data.get('name')))}&body=${encodeURIComponent(body)}`,
     )
+    trackContactEvent('contact_draft_created')
   }
   return (
     <>
