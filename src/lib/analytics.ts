@@ -13,12 +13,29 @@ declare global {
 let initialized = false;
 let hasConsent = false;
 
-export type ContactEvent = "contact_click" | "contact_draft_created" | "contact_email_open" | "contact_phone_click";
+export type ContactEvent = "contact_click" | "contact_draft_created" | "contact_email_open" | "contact_phone_click" | "contact_whatsapp_click" | "generate_lead";
+export type ContactSource = "header" | "footer" | "hero" | "founder" | "contact" | "content" | "contact_form";
+const publicPages = new Set(["/", "/websites", "/webshops", "/automatisering", "/over-tibbe", "/privacy", "/cookies", "/voorwaarden", "/launch"]);
+const contactSources = new Set<ContactSource>(["header", "footer", "hero", "founder", "contact", "content", "contact_form"]);
+const measuredSubmissions = new Set<string>();
 
-/** Only fixed event names are accepted: never send form values or mailto URLs. */
-export function trackContactEvent(event: ContactEvent) {
+/** Fixed labels and public page paths only; no form values, link text or query strings. */
+export function trackContactEvent(event: ContactEvent, source: ContactSource = "content") {
   if (typeof window === "undefined" || !hasConsent || !initialized) return;
-  window.gtag?.("event", event, { send_to: ANALYTICS_ID });
+  const path = location.pathname;
+  window.gtag?.("event", event, {
+    send_to: ANALYTICS_ID,
+    contact_source: contactSources.has(source) ? source : "content",
+    source_page: publicPages.has(path) ? path : "other",
+    site_host: location.hostname,
+  });
+}
+
+/** Only call with a successful contact API response. Retries reuse the provider receipt. */
+export function trackConfirmedSubmission(result: { success?: unknown; submissionId?: unknown }) {
+  if (!hasConsent || !initialized || result.success !== true || typeof result.submissionId !== "string" || !result.submissionId || measuredSubmissions.has(result.submissionId)) return;
+  measuredSubmissions.add(result.submissionId);
+  trackContactEvent("generate_lead", "contact_form");
 }
 
 export function readAnalyticsConsent(): AnalyticsConsent | null {

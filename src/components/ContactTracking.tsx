@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { trackContactEvent } from "@/lib/analytics";
+import { trackContactEvent, type ContactSource } from "@/lib/analytics";
 
 export function ContactTracking() {
   useEffect(() => {
@@ -10,12 +10,20 @@ export function ContactTracking() {
       const link = event.target.closest("a[href]");
       if (!(link instanceof HTMLAnchorElement)) return;
       const url = new URL(link.href, window.location.href);
+      const section = link.closest("section")?.id;
+      const source: ContactSource = link.closest("header") ? "header"
+        : link.closest("footer") ? "footer"
+        : section === "top" ? "hero"
+        : section === "oprichter" ? "founder"
+        : section === "contact" ? "contact" : "content";
       if (url.protocol === "mailto:") {
-        trackContactEvent("contact_email_open");
+        trackContactEvent("contact_email_open", source);
       } else if (url.protocol === "tel:") {
-        trackContactEvent("contact_phone_click");
+        trackContactEvent("contact_phone_click", source);
+      } else if (url.protocol === "https:" && (url.hostname === "wa.me" || url.hostname === "api.whatsapp.com")) {
+        trackContactEvent("contact_whatsapp_click", source);
       } else if (url.origin === window.location.origin && url.hash === "#contact") {
-        trackContactEvent("contact_click");
+        trackContactEvent("contact_click", source);
       }
     };
     document.addEventListener("click", onClick);

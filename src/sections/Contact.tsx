@@ -19,7 +19,7 @@ export function Contact() {
     setDraft(
       `mailto:${siteConfig.email}?subject=${encodeURIComponent('Kennismaking — ' + (data.get('company') || data.get('name')))}&body=${encodeURIComponent(body)}`,
     )
-    trackContactEvent('contact_draft_created')
+    trackContactEvent('contact_draft_created', 'contact_form')
   }
   return (
     <>

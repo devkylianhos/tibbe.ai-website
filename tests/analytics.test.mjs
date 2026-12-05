@@ -19,7 +19,7 @@ function setup({ blocked = false, stored = null } = {}) {
     set cookie(value) { removed.push(value); },
   };
   const context = vm.createContext({
-    exports: {}, window: {}, document, location: { hostname: "www.tibbe.app" },
+    exports: {}, window: {}, document, location: { hostname: "www.tibbe.app", pathname: "/websites", search: "?email=private@example.com" },
     localStorage: {
       getItem: (key) => { if (blocked) throw Error("blocked"); return storage.get(key) ?? null; },
       setItem: (key, value) => { if (blocked) throw Error("blocked"); storage.set(key, value); },
@@ -85,7 +85,9 @@ test("contact events require consent and stop immediately after revocation", () 
   const events = () => window.dataLayer.map((args) => Array.from(args)).filter(([command]) => command === "event");
   assert.equal(events().length, 1);
   assert.equal(events()[0][1], "contact_draft_created");
-  assert.deepEqual(Object.keys(events()[0][2]), ["send_to"]);
+  assert.deepEqual(Object.keys(events()[0][2]), ["send_to", "contact_source", "source_page", "site_host"]);
+  assert.equal(events()[0][2].source_page, "/websites");
+  assert.ok(!JSON.stringify(events()).includes("private@example.com"));
   api.saveAnalyticsConsent("denied");
   api.trackContactEvent("contact_email_open");
   assert.equal(events().length, 1);
@@ -96,4 +98,20 @@ test("contact tracking works with explicit session consent when storage is block
   api.saveAnalyticsConsent("granted");
   api.trackContactEvent("contact_email_open");
   assert.equal(Array.from(window.dataLayer.at(-1))[1], "contact_email_open");
+});
+
+
+test("confirmed leads require consent and a success receipt; retries count once", () => {
+  const { api, window } = setup();
+  api.trackConfirmedSubmission({ success: true, submissionId: "receipt-1" });
+  assert.equal(window.dataLayer, undefined);
+  api.saveAnalyticsConsent("granted");
+  for (const result of [{ success: false }, { success: true }, { success: false, submissionId: "receipt-1" }]) api.trackConfirmedSubmission(result);
+  api.trackConfirmedSubmission({ success: true, submissionId: "receipt-1" });
+  api.trackConfirmedSubmission({ success: true, submissionId: "receipt-1" });
+  const events = window.dataLayer.map(args => Array.from(args)).filter(([command]) => command === "event");
+  assert.equal(events.length, 1);
+  assert.equal(events[0][1], "generate_lead");
+  assert.equal(events[0][2].contact_source, "contact_form");
+  assert.ok(!JSON.stringify(events).includes("receipt-1"));
 });

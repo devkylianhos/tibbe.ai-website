@@ -15,7 +15,7 @@ export default function CookiesPage() {
       <p><strong>Je cookievoorkeur — tibbe-analytics-consent-v1.</strong> We bewaren je keuze in de lokale opslag van je browser. Deze voorkeur wordt niet naar onze server verstuurd en blijft bewaard totdat je hem wijzigt of je websitegegevens wist.</p>
       <p><strong>Google Analytics — _ga en _ga_*.</strong> Na toestemming gebruikt Google Analytics cookies om bezoeken en gebruik van de website te meten. Daarbij ontvangt Google onder meer informatie over bezochte pagina’s, je browser en apparaat. Advertentiepersonalisatie en Google Signals staan in deze integratie uit.</p>
       <h2>Je keuze wijzigen</h2>
-      <p>Met toestemming meten we ook klikken naar contact, het klaarmaken van een e-mailconcept en klikken op e-mail- en telefoonlinks. We sturen hiervoor geen ingevulde namen, e-mailadressen, bedrijfsnamen of berichtinhoud mee. Een klik of concept betekent niet dat een aanvraag is verstuurd.</p>
+      <p>Met toestemming meten we ook klikken naar contact, het klaarmaken van een e-mailconcept en klikken op e-mail-, telefoon- en WhatsApp-links. Daarbij meten we vanaf welke pagina en welk onderdeel van de website je contact opneemt. We sturen hiervoor geen ingevulde namen, e-mailadressen, bedrijfsnamen of berichtinhoud mee. Een klik of concept betekent niet dat een aanvraag is verstuurd.</p>
       <p>Je kunt hieronder je voorkeur wijzigen of toestemming intrekken door ‘Alleen noodzakelijk’ te kiezen. De meting wordt dan uitgeschakeld en de Analytics-cookies op dit domein worden verwijderd. Eerder verstuurde gegevens worden daarmee niet automatisch verwijderd.</p>
       <CookieSettingsButton />
       <h2>Meer weten</h2>
