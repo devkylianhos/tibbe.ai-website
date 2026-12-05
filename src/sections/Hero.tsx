@@ -3,6 +3,7 @@ import { ParticleLogo } from '../components/website/ParticleLogo'
 import '@/styles/particle-logo.css'
 import { ArrowDown, Check } from 'lucide-react'
 import { ActionLink, SectionLabel } from '../components/website/Primitives'
+import { SplitLetters } from '../components/website/SplitLetters'
 
 export function Hero() {
   return (
@@ -12,9 +13,9 @@ export function Hero() {
           <div className="web-hero__copy">
             <SectionLabel>Jouw digitale partner voor het MKB</SectionLabel>
             <h1 id="hero-title">
-              <span className="motion-line"><span>Websites en webshops</span></span>
-              <span className="motion-line"><span>die werken</span></span>
-              <span className="agency-hero__second">Ook achter de schermen</span>
+              <span className="motion-line"><span><SplitLetters text="Websites en webshops" /></span></span>
+              <span className="motion-line"><span><SplitLetters text="die werken" offset={18} /></span></span>
+              <span className="agency-hero__second"><SplitLetters text="Ook achter de schermen" offset={27} /></span>
             </h1>
             <p className="web-hero__lead">
               We ontwerpen en bouwen je website of webshop. En koppelen aanvragen, bestellingen en klantvragen aan je dagelijkse werk. Met automatisering en AI waar dat echt helpt.

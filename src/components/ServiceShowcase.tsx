@@ -89,13 +89,13 @@ function DashboardExample() {
     </div>
   </div>
 }
-export function ServiceShowcase({ only }: { only?: ShowcaseKind }) {
+export function ServiceShowcase({ only, stacked = false }: { only?: ShowcaseKind; stacked?: boolean }) {
   const [selected, setSelected] = useState<ShowcaseKind>('shop')
   const prefix = useId()
-  const visible = only ? choices.filter(choice => choice.key === only) : choices.filter(choice => choice.key !== 'website')
-  return <div className="service-showcase">
-    {!only && <div className="showcase-choices" aria-label="Kies een voorbeeld">{visible.map((choice, i) => <button key={choice.key} type="button" aria-pressed={selected === choice.key} aria-controls={`${prefix}-${choice.key}`} onClick={() => setSelected(choice.key)}><span>0{i + 1}</span>{['Webshop', 'Automatisering', 'Dashboard'][i]}<ArrowUpRight size={18} aria-hidden="true" /></button>)}</div>}
-    {visible.map(choice => <section id={`${prefix}-${choice.key}`} key={choice.key} className={`showcase-panel ${only || selected === choice.key ? 'is-selected' : ''}`} aria-label={choice.title}>
+  const visible = only ? choices.filter(choice => choice.key === only) : stacked ? choices : choices.filter(choice => choice.key !== 'website')
+  return <div className={`service-showcase ${stacked ? 'service-showcase--stack' : ''}`}>
+    {!only && !stacked && <div className="showcase-choices" aria-label="Kies een voorbeeld">{visible.map((choice, i) => <button key={choice.key} type="button" aria-pressed={selected === choice.key} aria-controls={`${prefix}-${choice.key}`} onClick={() => setSelected(choice.key)}><span>0{i + 1}</span>{['Webshop', 'Automatisering', 'Dashboard'][i]}<ArrowUpRight size={18} aria-hidden="true" /></button>)}</div>}
+    {visible.map(choice => <section id={`${prefix}-${choice.key}`} key={choice.key} className={`showcase-panel ${only || stacked || selected === choice.key ? 'is-selected' : ''} ${stacked ? 'showcase-panel--stack' : ''}`} aria-label={choice.title} data-cursor={stacked ? 'Probeer het' : undefined}>
       <div className="showcase-panel__caption"><h3>{choice.title}</h3><p>{choice.caption}</p></div>
       {choice.key === 'website' ? <WebsiteExample /> : choice.key === 'shop' ? <ShopExample /> : choice.key === 'workflow' ? <WorkflowExample /> : <DashboardExample />}
       <div className="showcase-panel__foot"><span>Studio Linn is een fictief merk. Concept door Tibbe, geen klantproject.</span>{!only && <a href={choice.href}>Bekijk de dienst <ArrowUpRight size={16} aria-hidden="true" /></a>}</div>

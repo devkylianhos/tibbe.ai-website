@@ -7,6 +7,7 @@ import { ViewportVideo } from './website/ViewportVideo'
 import { siteConfig } from '@/content/website'
 import { waLink } from '@/lib/site'
 import '@/styles/particle-visuals.css'
+import '@/styles/premium-layer.css'
 
 export function Footer() {
   return (
@@ -48,6 +49,7 @@ export function Footer() {
               <a href="/app">Tibbe-app <ArrowUpRight aria-hidden="true" size={14} /></a>
             </nav>
           </div>
+          <p className="web-footer__wordmark" aria-hidden="true" data-reveal>tibbe<span>.</span></p>
           <div className="web-footer__bottom">
             <span>© {new Date().getFullYear()} Tibbe</span>
             <div>

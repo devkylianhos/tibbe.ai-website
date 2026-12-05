@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { ActionLink } from '../components/website/Primitives'
+import { ScrubText } from '../components/website/ScrubText'
 
 export function Founder() {
   return (
@@ -18,8 +19,7 @@ export function Founder() {
         </figure>
         <div className="web-founder__copy" data-reveal>
           <h2 id="founder-title">Goed werk begint<br />met een gesprek.</h2>
-          <p className="web-founder__lead">Je bespreekt je project met Kylian, oprichter van Tibbe.</p>
-          <p>We bekijken wat je wilt bouwen en hoe je bedrijf werkt. Je krijgt een concreet voorstel en weet waar je aan toe bent.</p>
+          <p className="web-founder__lead"><ScrubText text="Je bespreekt je project met Kylian, oprichter van Tibbe. We bekijken wat je wilt bouwen en hoe je bedrijf werkt. Je krijgt een concreet voorstel en weet waar je aan toe bent." /></p>
           <ActionLink href="#contact">Maak kennis met Kylian</ActionLink>
         </div>
       </div>
