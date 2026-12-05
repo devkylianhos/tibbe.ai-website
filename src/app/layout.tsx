@@ -11,7 +11,7 @@ import "@/styles/logo-motion.css";
 import "@/styles/services-motion.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tibbe.app"),
+  metadataBase: new URL("https://tibbe.ai"),
   title: "Tibbe Websites, webshops en AI voor het MKB",
   description:
     "Tibbe bouwt websites en webshops en verbindt ze met je dagelijkse werk. Slimme koppelingen en AI helpen je team bij aanvragen, bestellingen en klantvragen.",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Tibbe Websites, webshops en AI voor het MKB",
     description:
       "Websites en webshops die werken. Ook achter de schermen. Ontwerp, bouw en passende koppelingen, met AI waar dat helpt.",
-    url: "https://tibbe.app",
+    url: "https://tibbe.ai",
     siteName: "Tibbe",
     locale: "nl_NL",
     type: "website",
