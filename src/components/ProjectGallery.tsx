@@ -26,7 +26,7 @@ export function ProjectGallery() {
             {projects.map((project, i) => (
               <div key={project.slug} className="project-device__page" data-active={i === active}>
                 {project.image ? (
-                  <Image src={project.image} alt={`Website van ${project.name}`} width={1440} height={4000} sizes="(max-width: 760px) 86vw, 960px" className="project-device__shot" />
+                  <Image src={project.image.src} alt={`${project.kind} voor ${project.name}`} width={project.image.width} height={project.image.height} sizes="(max-width: 760px) 86vw, 960px" className={`project-device__shot ${project.image.fit === 'cover' ? 'project-device__shot--cover' : ''}`} priority={i === 0} />
                 ) : (
                   <div className="project-device__placeholder"><span>{project.kind}</span><strong>{project.name}</strong></div>
                 )}
