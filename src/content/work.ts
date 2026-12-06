@@ -21,8 +21,8 @@ export const work: WorkItem[] = [
   {
     slug: 'masterpullz',
     name: 'Masterpullz',
-    type: 'Webshop',
-    line: 'Webshop ontworpen en gebouwd door Tibbe.',
+    type: 'Creative hub · Dashboard',
+    line: 'Een creative hub en een operating system dashboard voor het hele team.',
     accent: '#c4692f',
   },
   {
