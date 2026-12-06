@@ -22,7 +22,7 @@ export const work: WorkItem[] = [
     slug: 'masterpullz',
     name: 'Masterpullz',
     type: 'Creative hub · Dashboard',
-    line: 'Een creative hub en een operating system dashboard voor het hele team.',
+    line: 'Een creative hub en een operating system dashboard, gebouwd door Tibbe.',
     accent: '#c4692f',
   },
   {
