@@ -38,7 +38,7 @@ export const LAUNCH_DATE = "2026-09-01T10:00:00+02:00"; // TODO: echte launchdat
 export const nav = [
   { label: "Wat we bouwen", href: "/#mogelijkheden" },
   { label: "Werkwijze", href: "/#werkwijze" },
-  { label: "In de praktijk", href: "/#praktijk" },
+  { label: "In de praktijk", href: "/#werk" },
   { label: "Contact", href: "/#contact" },
 ];
 

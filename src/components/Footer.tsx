@@ -37,7 +37,7 @@ export function Footer() {
               <h2>Over Tibbe</h2>
               <a href="/#oprichter">Maak kennis met Kylian</a>
               <a href="/#werkwijze">Onze werkwijze</a>
-              <a href="/#ervaring">In de praktijk</a>
+              <a href="/#werk">In de praktijk</a>
               <a href="/#vragen">Veelgestelde vragen</a>
             </nav>
             <nav aria-label="Contact">

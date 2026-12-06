@@ -2,7 +2,6 @@ import { Footer } from './Footer'
 import { Navigation } from './website/Navigation'
 import { Hero } from '../sections/Hero'
 import { Capabilities } from '../sections/Capabilities'
-import { Experience } from '../sections/Experience'
 import { FAQ, Process } from '../sections/Story'
 import { MotionSurface } from './website/MotionSurface'
 import { WebsiteMotionProvider } from './website/MotionProvider'
@@ -30,7 +29,6 @@ export function Website() {
         <Hero />
         <WorkRotor />
         <Capabilities />
-        <Experience />
         <Process />
         <Founder />
         <FAQ />

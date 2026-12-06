@@ -7,7 +7,7 @@ import { Logo } from '../Logo'
 const links = [
   ['Mogelijkheden', '#mogelijkheden'],
   ['Werkwijze', '#werkwijze'],
-  ['In de praktijk', '#praktijk'],
+  ['In de praktijk', '#werk'],
 ]
 
 export function Navigation({ homeLinks = false, surface = 'overlay' }: { homeLinks?: boolean; surface?: 'overlay' | 'solid' }) {
