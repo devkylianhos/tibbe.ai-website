@@ -15,7 +15,7 @@ let hasConsent = false;
 
 export type ContactEvent = "contact_click" | "contact_draft_created" | "contact_email_open" | "contact_phone_click" | "contact_whatsapp_click" | "generate_lead";
 export type ContactSource = "header" | "footer" | "hero" | "founder" | "contact" | "content" | "contact_form";
-const publicPages = new Set(["/", "/websites", "/webshops", "/automatisering", "/over-tibbe", "/privacy", "/cookies", "/voorwaarden", "/launch"]);
+const publicPages = new Set(["/", "/websites", "/webshops", "/automatisering", "/appdevelopment", "/kennismaken", "/over-tibbe", "/privacy", "/cookies", "/voorwaarden", "/launch", "/en", "/en/automation", "/en/web-development", "/en/app-development", "/en/book-a-call"]);
 const contactSources = new Set<ContactSource>(["header", "footer", "hero", "founder", "contact", "content", "contact_form"]);
 const measuredSubmissions = new Set<string>();
 
@@ -26,6 +26,32 @@ export function trackContactEvent(event: ContactEvent, source: ContactSource = "
   window.gtag?.("event", event, {
     send_to: ANALYTICS_ID,
     contact_source: contactSources.has(source) ? source : "content",
+    source_page: publicPages.has(path) ? path : "other",
+    site_host: location.hostname,
+  });
+}
+
+export type BookingEvent = "booking_cta_click" | "booking_widget_loaded" | "booking_completed";
+const bookingPositions = new Set(["header", "hero", "approach", "closing", "footer", "planner", "content"]);
+const bookingServices = new Set(["automatisering", "webdevelopment", "appdevelopment", "home", "none"]);
+let bookingCompleted = false;
+
+/**
+ * Booking funnel. Only fixed labels: page path, button position and service context.
+ * Never names, email addresses, free text or query strings.
+ * booking_completed fires once per page load and only for a confirmed Calendly event.
+ */
+export function trackBookingEvent(event: BookingEvent, detail: { position?: string; service?: string } = {}) {
+  if (typeof window === "undefined" || !hasConsent || !initialized) return;
+  if (event === "booking_completed") {
+    if (bookingCompleted) return;
+    bookingCompleted = true;
+  }
+  const path = location.pathname;
+  window.gtag?.("event", event, {
+    send_to: ANALYTICS_ID,
+    cta_position: detail.position && bookingPositions.has(detail.position) ? detail.position : "content",
+    service_context: detail.service && bookingServices.has(detail.service) ? detail.service : "none",
     source_page: publicPages.has(path) ? path : "other",
     site_host: location.hostname,
   });

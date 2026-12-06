@@ -20,7 +20,7 @@ export const CALENDLY_URL: string = ''
 export const routes: Record<PageKey, Record<Locale, string>> = {
   home: { nl: '/', en: '/en' },
   automatisering: { nl: '/automatisering', en: '/en/automation' },
-  webdevelopment: { nl: '/webdevelopment', en: '/en/web-development' },
+  webdevelopment: { nl: '/websites', en: '/en/web-development' },
   appdevelopment: { nl: '/appdevelopment', en: '/en/app-development' },
   kennismaken: { nl: '/kennismaken', en: '/en/book-a-call' },
 }

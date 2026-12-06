@@ -1,12 +1,12 @@
 /* Hero with full-bleed WebGL particle field. Copy left, Tibbe Loop on the right (desktop). */
-.tibbe-web .hero--field { position: relative; isolation: isolate; overflow: clip; background: radial-gradient(120% 90% at 75% 45%, #1d3a41 0%, #17292d 55%, #10201f 100%); }
+.tibbe-web .hero--field { position: relative; isolation: isolate; overflow: clip; background: #17292d; }
 .tibbe-web .hero--field .web-hero__grid { position: relative; z-index: 2; justify-content: flex-start; pointer-events: none; }
 .tibbe-web .hero--field .web-hero__copy { width: min(100%, 640px); text-align: left; pointer-events: auto; }
 .tibbe-web .hero--field .web-label,
 .tibbe-web .hero--field .web-actions { justify-content: flex-start; }
 .tibbe-web .hero--field h1 { margin-inline: 0; font-size: clamp(52px, 6.4vw, 104px); }
 .tibbe-web .hero--field .web-hero__lead { margin-inline: 0; max-width: 520px; }
-.tibbe-web .hero--field .agency-hero__second { display: block; margin-top: 18px; font-size: .42em; letter-spacing: -.03em; color: #9cd9e6; }
+.tibbe-web .hero--field .agency-hero__second { display: block; margin-top: 18px; font-size: .42em; letter-spacing: -.03em; color: var(--color-lightwater); }
 .tibbe-web .hero--field .web-hero__bottom { position: relative; z-index: 2; }
 
 .hero-field { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
@@ -16,7 +16,7 @@
 .hero-field__canvas[data-ready=true] + .hero-field__static { opacity: 0; }
 .hero-field--fallback { display: flex; align-items: center; justify-content: flex-end; padding-right: 6%; pointer-events: auto; }
 .hero-field--fallback .particle-logo { width: min(40vw, 520px); }
-.hero-field__hint { position: absolute; z-index: 2; right: var(--web-gutter); bottom: 92px; margin: 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #8fb2b8; pointer-events: none; }
+.hero-field__hint { position: absolute; z-index: 2; right: var(--web-gutter); bottom: 92px; margin: 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #b8b3a9; pointer-events: none; }
 .tibbe-web[data-motion="paused"] .hero-field__hint { display: none; }
 @media (hover: none) { .hero-field__hint { display: none; } }
 @media (max-width: 960px) {

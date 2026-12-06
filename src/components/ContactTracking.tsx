@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { trackContactEvent, type ContactSource } from "@/lib/analytics";
+import { trackBookingEvent, trackContactEvent, type ContactSource } from "@/lib/analytics";
+
+const bookingPaths = new Set(["/kennismaken", "/en/book-a-call"]);
 
 export function ContactTracking() {
   useEffect(() => {
@@ -22,7 +24,11 @@ export function ContactTracking() {
         trackContactEvent("contact_phone_click", source);
       } else if (url.protocol === "https:" && (url.hostname === "wa.me" || url.hostname === "api.whatsapp.com")) {
         trackContactEvent("contact_whatsapp_click", source);
-      } else if (url.origin === window.location.origin && (url.hash === "#contact" || url.pathname === "/kennismaken" || url.pathname === "/en/book-a-call")) {
+      } else if (url.origin === window.location.origin && bookingPaths.has(url.pathname)) {
+        // A click to the booking page is not a booking; booking_completed only comes from Calendly.
+        const position = source === "founder" ? "approach" : source === "contact" ? "closing" : source;
+        trackBookingEvent("booking_cta_click", { position, service: url.searchParams.get("bron") ?? "none" });
+      } else if (url.origin === window.location.origin && url.hash === "#contact") {
         trackContactEvent("contact_click", source);
       }
     };

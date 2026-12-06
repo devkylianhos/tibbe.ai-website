@@ -19,6 +19,7 @@ import '@/styles/v6.css'
 export function ServicePage({ slug, locale = 'nl' }: { slug: ServiceSlug; locale?: Locale }) {
   const t = getCopy(locale)
   const c = t.services[slug]
+  const booking = `${routes.kennismaken[locale]}?bron=${slug}`
   const others = t.solutions.filter(item => item.href !== routes[slug][locale])
   return (
     <WebsiteMotionProvider locale={locale}>
@@ -34,7 +35,7 @@ export function ServicePage({ slug, locale = 'nl' }: { slug: ServiceSlug; locale
               <SectionLabel>{c.hero.label}</SectionLabel>
               <h1 id="service-title">{c.hero.title}</h1>
               <p className="web-hero__lead">{c.hero.intro}</p>
-              <div className="web-actions"><ActionLink href={routes.kennismaken[locale]}>{t.ui.cta}</ActionLink></div>
+              <div className="web-actions"><ActionLink href={booking}>{t.ui.cta}</ActionLink></div>
               <p className="web-hero__note">{c.hero.helper}</p>
             </div>
           </div>
@@ -142,7 +143,7 @@ export function ServicePage({ slug, locale = 'nl' }: { slug: ServiceSlug; locale
           </div>
         </nav>
 
-        <Closing locale={locale} title={c.closing.title} copy={c.closing.copy} />
+        <Closing locale={locale} title={c.closing.title} copy={c.closing.copy} service={slug} />
       </main>
       <Footer locale={locale} />
     </WebsiteMotionProvider>
