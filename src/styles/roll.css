@@ -1,0 +1,6 @@
+/* Button label roll: a second copy of the label slides in from below on hover. */
+.roll-label { position: relative; display: inline-grid; overflow: hidden; line-height: 1.2; }
+.roll-label > span { grid-area: 1 / 1; transition: transform .55s cubic-bezier(.65,0,.35,1); }
+.roll-label > span + span { transform: translateY(110%); }
+.tibbe-web[data-motion="running"] a:is(:hover, :focus-visible) > .roll-label > span:first-child { transform: translateY(-110%); }
+.tibbe-web[data-motion="running"] a:is(:hover, :focus-visible) > .roll-label > span + span { transform: none; }

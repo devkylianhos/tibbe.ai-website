@@ -1,20 +1,22 @@
 import { MotionToggle } from '../components/website/MotionProvider'
-import { ParticleLogo } from '../components/website/ParticleLogo'
+import { ParticleField } from '../components/website/ParticleField'
+import { SplitText, splitLength } from '../components/website/SplitText'
 import '@/styles/particle-logo.css'
+import '@/styles/hero-field.css'
 import { ArrowDown, Check } from 'lucide-react'
 import { ActionLink, SectionLabel } from '../components/website/Primitives'
 
 export function Hero() {
   return (
     <>
-      <section id="top" className="web-hero web-hero--cinema agency-hero hero--particle-logo" aria-labelledby="hero-title">
+      <section id="top" className="web-hero web-hero--cinema agency-hero hero--field" aria-labelledby="hero-title">
         <div className="web-container web-hero__grid">
           <div className="web-hero__copy">
             <SectionLabel>Jouw digitale partner voor het MKB</SectionLabel>
             <h1 id="hero-title">
-              <span className="motion-line"><span>Websites en webshops</span></span>
-              <span className="motion-line"><span>die werken</span></span>
-              <span className="agency-hero__second">Ook achter de schermen</span>
+              <SplitText text="Websites en webshops" />
+              <SplitText text="die werken" start={splitLength('Websites en webshops')} />
+              <SplitText className="agency-hero__second" text="Ook achter de schermen" start={splitLength('Websites en webshops die werken') + 4} />
             </h1>
             <p className="web-hero__lead">
               We ontwerpen en bouwen je website of webshop. En koppelen aanvragen, bestellingen en klantvragen aan je dagelijkse werk. Met automatisering en AI waar dat echt helpt.
@@ -24,8 +26,9 @@ export function Hero() {
             </div>
             <p className="web-hero__note">Met Kylian. Over jouw plannen en een passende eerste stap.</p>
           </div>
-          <ParticleLogo />
         </div>
+        <ParticleField />
+        <p className="hero-field__hint" aria-hidden="true">Beweeg door het logo. Klik voor een golf.</p>
         <div className="web-container web-hero__bottom">
           <span>WEBSITES · WEBSHOPS · AUTOMATISERING</span>
           <a href="#mogelijkheden">

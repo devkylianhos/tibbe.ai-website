@@ -25,7 +25,10 @@ export function ActionLink({
       className={`web-action ${secondary ? 'web-action--secondary' : ''} ${className}`}
       href={href}
     >
-      {children}
+      <span className="roll-label">
+        <span>{children}</span>
+        <span aria-hidden="true">{children}</span>
+      </span>
       <ArrowUpRight aria-hidden="true" size={18} />
     </a>
   )
