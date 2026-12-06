@@ -14,7 +14,7 @@ export function ContactTracking() {
       const source: ContactSource = link.closest("header") ? "header"
         : link.closest("footer") ? "footer"
         : section === "top" ? "hero"
-        : section === "oprichter" ? "founder"
+        : section === "oprichter" || section === "aanpak" ? "founder"
         : section === "contact" ? "contact" : "content";
       if (url.protocol === "mailto:") {
         trackContactEvent("contact_email_open", source);
@@ -22,7 +22,7 @@ export function ContactTracking() {
         trackContactEvent("contact_phone_click", source);
       } else if (url.protocol === "https:" && (url.hostname === "wa.me" || url.hostname === "api.whatsapp.com")) {
         trackContactEvent("contact_whatsapp_click", source);
-      } else if (url.origin === window.location.origin && url.hash === "#contact") {
+      } else if (url.origin === window.location.origin && (url.hash === "#contact" || url.pathname === "/kennismaken" || url.pathname === "/en/book-a-call")) {
         trackContactEvent("contact_click", source);
       }
     };

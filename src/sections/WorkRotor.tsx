@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import { work, type WorkItem } from '../content/work'
 import { useWebsiteMotion } from '../components/website/MotionProvider'
+import { getCopy, type Locale } from '@/content/copy'
 import { SectionLabel } from '../components/website/Primitives'
 
 /*
@@ -23,7 +24,7 @@ const dwell = (fraction: number) => {
   return t * t * t * (t * (t * 6 - 15) + 10)
 }
 
-function Face({ item, index, active }: { item: WorkItem; index: number; active: boolean }) {
+function Face({ item, index, active, locale }: { item: WorkItem; index: number; active: boolean; locale: Locale }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   useEffect(() => {
     const video = videoRef.current
@@ -45,7 +46,7 @@ function Face({ item, index, active }: { item: WorkItem; index: number; active: 
           <Image src={item.image} alt="" fill sizes="(max-width: 760px) 92vw, 62vw" />
         ) : (
           <div className="work-face__placeholder">
-            <span className="web-mono">{String(index + 1).padStart(2, '0')} / {item.type}</span>
+            <span className="web-mono">{String(index + 1).padStart(2, '0')} / {item.type[locale]}</span>
             <strong>{item.name}</strong>
           </div>
         )}
@@ -55,7 +56,8 @@ function Face({ item, index, active }: { item: WorkItem; index: number; active: 
 }
 
 export function WorkRotor() {
-  const { enabled } = useWebsiteMotion()
+  const { enabled, locale } = useWebsiteMotion()
+  const t = getCopy(locale).work
   const trackRef = useRef<HTMLDivElement>(null)
   const rotorRef = useRef<HTMLDivElement>(null)
   const progressRef = useRef<HTMLSpanElement>(null)
@@ -144,8 +146,8 @@ export function WorkRotor() {
         <div className="work-rotor__sticky">
           <div className="web-container work-rotor__layout">
             <div className="work-rotor__info">
-              <SectionLabel>Werk</SectionLabel>
-              <h2 id="work-title">Gebouwd<br />door Tibbe.</h2>
+              <SectionLabel>{t.label}</SectionLabel>
+              <h2 id="work-title">{t.title[0]}<br />{t.title[1]}</h2>
               <ol className="work-rotor__index">
                 {work.map((entry, i) => (
                   <li key={entry.slug}>
@@ -157,9 +159,9 @@ export function WorkRotor() {
                 ))}
               </ol>
               <div className="work-rotor__caption" aria-live="polite">
-                <p className="web-mono">{item.type}</p>
-                <p>{item.line}</p>
-                {item.url && <a className="web-text-link" href={item.url} target="_blank" rel="noopener">Bekijk de site <ArrowUpRight size={16} aria-hidden="true" /></a>}
+                <p className="web-mono">{item.type[locale]}</p>
+                <p>{item.line[locale]}</p>
+                {item.url && <a className="web-text-link" href={item.url} target="_blank" rel="noopener">{t.visit} <ArrowUpRight size={16} aria-hidden="true" /></a>}
               </div>
               <div className="work-rotor__meter" aria-hidden="true">
                 <span className="web-mono">{String(active + 1).padStart(2, '0')}</span>
@@ -171,11 +173,11 @@ export function WorkRotor() {
               <div ref={rotorRef} className="work-rotor__rotor">
                 {work.map((entry, i) => (
                   <article key={entry.slug} className="work-face" style={{ '--i': i, '--step': `${stepDeg}deg` } as CSSProperties}
-                    aria-label={`${entry.name}, ${entry.type}`}>
-                    <Face item={entry} index={i} active={mode === 'list' || i === active} />
+                    aria-label={`${entry.name}, ${entry.type[locale]}`}>
+                    <Face item={entry} index={i} locale={locale} active={mode === 'list' || i === active} />
                     <div className="work-face__caption">
                       <strong>{entry.name}</strong>
-                      <span>{entry.type}</span>
+                      <span>{entry.type[locale]}</span>
                     </div>
                   </article>
                 ))}

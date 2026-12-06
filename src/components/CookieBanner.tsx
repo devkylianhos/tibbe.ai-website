@@ -5,7 +5,13 @@ import { applyAnalyticsConsent, CONSENT_KEY, readAnalyticsConsent, saveAnalytics
 
 const OPEN = "tibbe-cookie-notice-open";
 
-export function CookieBanner() {
+const text = {
+  nl: { title: "Jij kiest wat je deelt.", body: "We onthouden je sessie en cookievoorkeur. Met jouw toestemming meten we ook websitebezoek met Google Analytics. Geen advertentiecookies.", deny: "Alleen noodzakelijk", allow: "Analytics toestaan", policy: "Lees ons cookiebeleid" },
+  en: { title: "You choose what you share.", body: "We remember your session and cookie preference. With your consent we also measure site visits with Google Analytics. No advertising cookies.", deny: "Essential only", allow: "Allow analytics", policy: "Read our cookie policy (Dutch)" },
+};
+
+export function CookieBanner({ locale = "nl" }: { locale?: "nl" | "en" }) {
+  const t = text[locale];
   const [visible, setVisible] = useState(false);
   const closeButton = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -45,13 +51,13 @@ export function CookieBanner() {
   return (
     <section className={styles.banner} aria-labelledby="cookie-notice-title">
       <span className={styles.label}>COOKIES & PRIVACY</span>
-      <h2 id="cookie-notice-title">Jij kiest wat je deelt.</h2>
-      <p>We onthouden je sessie en cookievoorkeur. Met jouw toestemming meten we ook websitebezoek met Google Analytics. Geen advertentiecookies.</p>
+      <h2 id="cookie-notice-title">{t.title}</h2>
+      <p>{t.body}</p>
       <div className={styles.actions}>
-        <button type="button" ref={closeButton} onClick={() => choose("denied")}>Alleen noodzakelijk</button>
-        <button type="button" onClick={() => choose("granted")}>Analytics toestaan</button>
+        <button type="button" ref={closeButton} onClick={() => choose("denied")}>{t.deny}</button>
+        <button type="button" onClick={() => choose("granted")}>{t.allow}</button>
       </div>
-      <a className={styles.details} href="/cookies">Lees ons cookiebeleid <span aria-hidden="true">↗</span></a>
+      <a className={styles.details} href="/cookies">{t.policy} <span aria-hidden="true">↗</span></a>
     </section>
   );
 }

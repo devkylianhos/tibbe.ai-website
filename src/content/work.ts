@@ -6,11 +6,13 @@
   Zonder media toont de rol een typografische kaart in de accentkleur.
   Vul type en line aan met wat je echt hebt gebouwd.
 */
+type Text = { nl: string; en: string }
+
 export type WorkItem = {
   slug: string
   name: string
-  type: string
-  line: string
+  type: Text
+  line: Text
   accent: string
   url?: string
   image?: string
@@ -21,24 +23,24 @@ export const work: WorkItem[] = [
   {
     slug: 'masterpullz',
     name: 'Masterpullz',
-    type: 'Creative hub · Dashboard',
-    line: 'Een creative hub en een operating system dashboard.',
+    type: { nl: 'Creative hub · Dashboard', en: 'Creative hub · Dashboard' },
+    line: { nl: 'Een creative hub en een operating system dashboard.', en: 'A creative hub and an operating system dashboard.' },
     accent: '#c4692f',
     url: 'https://masterpullz.com',
   },
   {
     slug: 'pora-en-co',
     name: 'Pora en Co',
-    type: 'Automatisering',
-    line: 'Een automatisch blogsysteem.',
+    type: { nl: 'Automatisering', en: 'Automation' },
+    line: { nl: 'Een automatisch blogsysteem.', en: 'An automated blog system.' },
     accent: '#7a8f5a',
     url: 'https://poraenco.nl',
   },
   {
     slug: 'klaas-kip',
     name: 'Klaas Kip',
-    type: 'Webdevelopment',
-    line: 'Website met assortiment, openingstijden en afhaalpunt in Westbeemster.',
+    type: { nl: 'Webdevelopment', en: 'Web development' },
+    line: { nl: 'Website met assortiment, openingstijden en afhaalpunt in Westbeemster.', en: 'Website with product range, opening hours and pickup point in Westbeemster.' },
     accent: '#2f4a3f',
     url: 'https://www.klaaskip.nl',
     image: '/work/klaas-kip.webp',
@@ -46,8 +48,8 @@ export const work: WorkItem[] = [
   {
     slug: 'schreuder-stucadoors',
     name: 'Schreuder Stucadoors',
-    type: 'Webdevelopment',
-    line: 'Website voor stucwerk binnen en buiten in Noord-Holland.',
+    type: { nl: 'Webdevelopment', en: 'Web development' },
+    line: { nl: 'Website voor stucwerk binnen en buiten in Noord-Holland.', en: 'Website for interior and exterior plastering in North Holland.' },
     accent: '#24467d',
     url: 'https://www.schreuderstucadoors.nl',
     image: '/work/schreuder-stucadoors.webp',
@@ -55,8 +57,8 @@ export const work: WorkItem[] = [
   {
     slug: 'installatiedossier',
     name: 'Installatiedossier',
-    type: 'App development',
-    line: 'Digitaal installatiedossier met QR-code, klaar voor Wkb, SCIOS, NEN 1010 en BRL 100.',
+    type: { nl: 'Appdevelopment', en: 'App development' },
+    line: { nl: 'Digitaal installatiedossier met QR-code, klaar voor Wkb, SCIOS, NEN 1010 en BRL 100.', en: 'Digital installation file with a QR code, ready for Wkb, SCIOS, NEN 1010 and BRL 100.' },
     accent: '#e07a3f',
     url: 'https://installatiedossier.nl',
     image: '/work/installatiedossier.webp',

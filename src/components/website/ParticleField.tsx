@@ -29,7 +29,7 @@ const vertexShader = /* glsl */ `
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     gl_Position = projectionMatrix * mv;
     float twinkle = 0.82 + 0.18 * sin(uTime * 1.6 + aSeed * 40.0);
-    gl_PointSize = aSize * twinkle * (1.0 + aEnergy * 0.9) * uPixelRatio * uScale / -mv.z;
+    gl_PointSize = aSize * twinkle * (1.0 + aEnergy * 0.35) * uPixelRatio * uScale / -mv.z;
     vEnergy = aEnergy;
     vSeed = aSeed;
   }
@@ -223,7 +223,7 @@ export function ParticleField() {
         intro = Math.max(0, intro - dt * .012)
         const introEase = intro * intro * (3 - 2 * intro)
         const spread = Math.max(scrollAmount, introEase)
-        const reach = .55
+        const reach = .38
         const reach2 = reach * reach
         const s = group.scale.x || 1
         const px = pointer.x / s
@@ -247,11 +247,11 @@ export function ParticleField() {
               const d = Math.sqrt(d2) || .0001
               const f = (1 - d / reach)
               // Repel plus a tangential swirl, like stirring ink.
-              ax += (dx / d) * f * .045 + (-dy / d) * f * .03 + pointer.vx * f * .25
-              ay += (dy / d) * f * .045 + (dx / d) * f * .03 + pointer.vy * f * .25
+              ax += (dx / d) * f * .014 + (-dy / d) * f * .006 + pointer.vx * f * .06
+              ay += (dy / d) * f * .014 + (dx / d) * f * .006 + pointer.vy * f * .06
             }
           }
-          const damp = Math.pow(.88, dt)
+          const damp = Math.pow(.86, dt)
           vel[k] = (vel[k] + ax * dt) * damp
           vel[k + 1] = (vel[k + 1] + ay * dt) * damp
           vel[k + 2] = (vel[k + 2] + az * dt) * damp
@@ -259,13 +259,13 @@ export function ParticleField() {
           pos[k + 1] += vel[k + 1] * dt
           pos[k + 2] += vel[k + 2] * dt
           const speed = Math.abs(vel[k]) + Math.abs(vel[k + 1]) + Math.abs(vel[k + 2])
-          energy[i] += (Math.min(1, speed * 18) - energy[i]) * .2
+          energy[i] += (Math.min(.55, speed * 9) - energy[i]) * .12
           if (speed > .0004) moving = true
         }
         pointer.vx *= .8
         pointer.vy *= .8
-        tilt.x += (tilt.tx - tilt.x) * .06 * dt
-        tilt.y += (tilt.ty - tilt.y) * .06 * dt
+        tilt.x += (tilt.tx - tilt.x) * .03 * dt
+        tilt.y += (tilt.ty - tilt.y) * .03 * dt
         group.rotation.x = tilt.x
         group.rotation.y = tilt.y + Math.sin(time * .25) * .06
         positionAttr.needsUpdate = true
@@ -305,8 +305,8 @@ export function ParticleField() {
           pointer.y = w.y
           pointer.active = true
         }
-        tilt.tx = -w.ny * .18
-        tilt.ty = w.nx * .28
+        tilt.tx = -w.ny * .07
+        tilt.ty = w.nx * .1
       }
       function leave() { pointer.active = false; tilt.tx = 0; tilt.ty = 0 }
       function click(event: PointerEvent) {
@@ -321,10 +321,10 @@ export function ParticleField() {
           const dx = pos[k] - cx
           const dy = pos[k + 1] - cy
           const d = Math.sqrt(dx * dx + dy * dy) || .0001
-          const f = Math.max(0, 1.6 - d) * .09
+          const f = Math.max(0, 1.2 - d) * .035
           vel[k] += (dx / d) * f
           vel[k + 1] += (dy / d) * f
-          vel[k + 2] += (seeds[i] - .5) * f * 1.5
+          vel[k + 2] += (seeds[i] - .5) * f
         }
       }
       let scrollFrame = 0

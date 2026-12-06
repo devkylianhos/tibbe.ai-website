@@ -1,40 +1,42 @@
 import { Footer } from './Footer'
 import { Navigation } from './website/Navigation'
 import { Hero } from '../sections/Hero'
-import { Capabilities } from '../sections/Capabilities'
-import { FAQ, Process } from '../sections/Story'
+import { WorkRotor } from '../sections/WorkRotor'
+import { Solutions } from '../sections/Solutions'
+import { ProcessExample } from '../sections/ProcessExample'
+import { Approach } from '../sections/Approach'
+import { FaqList } from './website/FaqList'
+import { Closing } from './website/Closing'
 import { MotionSurface } from './website/MotionSurface'
+import { SmoothScroll } from './website/SmoothScroll'
 import { WebsiteMotionProvider } from './website/MotionProvider'
+import { getCopy, type Locale } from '@/content/copy'
 import '@/styles/premium-motion.css'
 import '@/styles/particle-visuals.css'
 import '@/styles/agency.css'
-import { Contact } from '../sections/Contact'
-import { WorkRotor } from '../sections/WorkRotor'
-import { SmoothScroll } from './website/SmoothScroll'
 import '@/styles/work-rotor.css'
 import '@/styles/roll.css'
-import { Founder } from '../sections/Founder'
+import '@/styles/v6.css'
 
-export function Website() {
+export function Website({ locale = 'nl' }: { locale?: Locale }) {
+  const t = getCopy(locale)
   return (
-    <WebsiteMotionProvider>
+    <WebsiteMotionProvider locale={locale}>
       <MotionSurface />
       <SmoothScroll />
       <div className="web-scroll-progress" aria-hidden="true" />
-      <a className="web-skip" href="#main-content">
-        Naar de inhoud
-      </a>
-      <Navigation />
+      <a className="web-skip" href="#main-content">{t.ui.skip}</a>
+      <Navigation locale={locale} page="home" />
       <main id="main-content" tabIndex={-1}>
-        <Hero />
+        <Hero locale={locale} />
         <WorkRotor />
-        <Capabilities />
-        <Process />
-        <Founder />
-        <FAQ />
-        <Contact />
+        <Solutions locale={locale} />
+        <ProcessExample locale={locale} />
+        <Approach locale={locale} />
+        <FaqList id="vragen" title={t.ui.faqTitle} items={t.home.faq} />
+        <Closing locale={locale} {...t.home.closing} />
       </main>
-      <Footer />
+      <Footer locale={locale} />
     </WebsiteMotionProvider>
   )
 }

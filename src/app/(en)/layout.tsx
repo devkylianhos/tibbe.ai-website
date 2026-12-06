@@ -1,41 +1,35 @@
 import type { Metadata } from "next";
+import { getCopy } from "@/content/copy";
 import { Providers } from "@/components/Providers";
 import { CookieBanner } from "@/components/CookieBanner";
 import { ContactTracking } from "@/components/ContactTracking";
 import "@fontsource-variable/jetbrains-mono";
 import "@fontsource-variable/schibsted-grotesk";
-import "./globals.css";
+import "../globals.css";
 import "@/styles/tokens.css";
 import "@/styles/website.css";
 import "@/styles/founder.css";
 import "@/styles/logo-motion.css";
 import "@/styles/services-motion.css";
 
+const { seo } = getCopy("en");
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://tibbe.ai"),
-  title: "Tibbe Websites, webshops en AI voor het MKB",
-  description:
-    "Tibbe bouwt websites en webshops en verbindt ze met je dagelijkse werk. Slimme koppelingen en AI helpen je team bij aanvragen, bestellingen en klantvragen.",
+  title: seo.home.title,
+  description: seo.home.description,
   icons: { icon: "/tibbe-loop.svg" },
-  openGraph: {
-    title: "Tibbe Websites, webshops en AI voor het MKB",
-    description:
-      "Websites en webshops die werken. Ook achter de schermen. Ontwerp, bouw en passende koppelingen, met AI waar dat helpt.",
-    url: "https://tibbe.ai",
-    siteName: "Tibbe",
-    locale: "nl_NL",
-    type: "website",
-  },
+  openGraph: { siteName: "Tibbe", locale: "en_GB", type: "website" },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="nl">
+    <html lang="en">
       <body className="min-h-screen antialiased">
         <Providers>{children}</Providers>
-        <CookieBanner />
+        <CookieBanner locale="en" />
         <ContactTracking />
       </body>
     </html>

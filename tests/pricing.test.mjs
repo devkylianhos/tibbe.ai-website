@@ -16,8 +16,7 @@ test("all public pricing surfaces use 750 beta and 1250 agent team", () => {
     "src/components/Pricing.tsx",
     "src/components/Compare.tsx",
     "src/components/IntegrationsStats.tsx",
-    "src/app/launch/page.tsx",
-    "src/app/voorwaarden/page.tsx",
+    "src/app/(nl)/voorwaarden/page.tsx",
     "src/lib/site.ts",
   ].map(read).join("\n");
 
