@@ -13,6 +13,7 @@ export function ProjectGallery() {
   const current = projects[active]
   return (
     <section id="projecten" className="web-section project-gallery" aria-labelledby="projects-title">
+      <span id="praktijk" className="agency-anchor" aria-hidden="true" />
       <div className="web-container">
         <div className="web-section-intro" data-reveal>
           <h2 id="projects-title">Gebouwd<br />door Tibbe</h2>

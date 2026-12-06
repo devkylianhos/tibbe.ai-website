@@ -37,6 +37,6 @@
 
 /* Footer wordmark */
 .web-footer__wordmark { margin: clamp(48px, 7vw, 96px) 0 clamp(12px, 2vw, 24px); font-size: clamp(112px, 25vw, 380px); line-height: .78; font-weight: 600; letter-spacing: -.075em; color: var(--color-deepwater, #14657f); white-space: nowrap; user-select: none; }
-.web-footer__wordmark span { color: var(--color-lightwater, #4fa3c4); margin-left: -.06em; }
+.web-footer__wordmark span { color: var(--color-lightwater, #4fa3c4); margin-left: .02em; }
 
 @media (prefers-reduced-motion: reduce) { .premium-cursor { display: none !important; } .split-ch { animation: none !important; } }

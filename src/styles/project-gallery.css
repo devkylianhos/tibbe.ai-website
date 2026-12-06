@@ -1,5 +1,5 @@
 /* Project gallery: one device on a quiet stage, list underneath. */
-.project-gallery { background: var(--color-paper, #f2efe9); }
+.project-gallery { position: relative; background: var(--color-paper, #f2efe9); }
 .project-stage { position: relative; margin: clamp(32px, 5vw, 64px) auto 0; width: min(1320px, calc(100% - 48px)); aspect-ratio: 16 / 9; max-height: 820px; border-radius: 4px; background: linear-gradient(180deg, #e9e7e2 0%, #d9d6cf 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .project-device { width: min(68%, 900px); display: flex; flex-direction: column; align-items: center; translate: 0 4%; }
 .project-device__screen { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #14181a; border: clamp(6px, .8vw, 12px) solid #14181a; border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(20, 24, 26, .45); }

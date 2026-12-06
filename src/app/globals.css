@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* Tighter punctuation for Schibsted Grotesk. The stock comma and period
+   carry wide side bearings that read as a space before the mark in tightly
+   set headings ("Prijs , planning"). Declared after the fontsource faces, so
+   it wins for these characters only. */
+@font-face {
+  font-family: "Schibsted Grotesk Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("/fonts/schibsted-punctuation.woff2") format("woff2-variations");
+  unicode-range: U+0021, U+002C, U+002E, U+003A, U+003B, U+003F;
+}
+
 /* ============================================================
    Tibbe design system — merkidentiteit-handoff
    Kobalt / inkt / papier. Source Serif 4 + Instrument Sans.
