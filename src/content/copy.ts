@@ -15,6 +15,8 @@ export const SITE_URL = 'https://tibbe.ai'
 /* Calendly: boekingslink ontbreekt nog. Vul hier de volledige link in,
    bijvoorbeeld 'https://calendly.com/tibbe/kennismaking'. Leeg = de pagina toont alleen mailen. */
 export const CALENDLY_URL: string = ''
+/** True once a working booking link is configured. Button copy follows the route that actually exists. */
+export const BOOKING_OPEN = CALENDLY_URL !== ''
 
 /* URL per pagina en taal. Gebruikt voor links, taalschakelaar, hreflang en sitemap. */
 export const routes: Record<PageKey, Record<Locale, string>> = {
@@ -49,7 +51,7 @@ const nl = {
     menuOpen: 'Menu openen',
     menuClose: 'Menu sluiten',
     ctaShort: 'Kennismaken',
-    cta: 'Plan een kennismaking',
+    cta: BOOKING_OPEN ? 'Plan een kennismaking' : 'Kennismaken',
     mailKylian: 'Mail Kylian',
     mailFirst: 'Liever eerst mailen? Mail Kylian.',
     language: 'Taal',
@@ -94,7 +96,9 @@ const nl = {
     automatisering: { title: 'Automatisering & AI voor het mkb | Tibbe', description: 'Automatiseer terugkerend werk en verbind je systemen. Tibbe helpt met gegevensoverdracht, taken en documentverwerking. Bespreek jouw proces.' },
     webdevelopment: { title: 'Websites die aanvragen verder helpen | Tibbe', description: 'Een heldere website, gerichte formulieren en aansluiting op je werkproces. Tibbe bouwt websites voor mkb-bedrijven met meerdere teams.' },
     appdevelopment: { title: 'Webapps en klantportalen op maat | Tibbe', description: 'Breng dossiers, taken en documenten bij elkaar. Tibbe bouwt webapps en portalen voor medewerkers en klanten. Bespreek wat jouw team nodig heeft.' },
-    kennismaken: { title: 'Plan een kennismaking | Tibbe', description: 'Bespreek met Kylian waar het werk vastloopt. Kies een moment voor een kennismaking over automatisering, je website of een app.' },
+    kennismaken: BOOKING_OPEN
+      ? { title: 'Plan een kennismaking | Tibbe', description: 'Bespreek met Kylian waar het werk vastloopt. Kies een moment voor een kennismaking over automatisering, je website of een app.' }
+      : { title: 'Kennismaken met Tibbe | Tibbe', description: 'Vertel Kylian welk werk elke week terugkomt. Mail over automatisering, je website of een app.' },
   } as Record<PageKey, { title: string; description: string }>,
   work: {
     label: 'Werk',
@@ -322,8 +326,8 @@ const en: SiteCopy = {
     mobileNav: 'Mobile navigation',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
-    ctaShort: 'Book a call',
-    cta: 'Book an intro call',
+    ctaShort: BOOKING_OPEN ? 'Book a call' : 'Get in touch',
+    cta: BOOKING_OPEN ? 'Book an intro call' : 'Get in touch',
     mailKylian: 'Email Kylian',
     mailFirst: 'Prefer to email first? Email Kylian.',
     language: 'Language',
@@ -355,7 +359,7 @@ const en: SiteCopy = {
     more: [
       { label: 'Work', href: '/en#werk' },
       { label: 'Approach', href: '/en#aanpak' },
-      { label: 'Book a call', href: routes.kennismaken.en },
+      { label: BOOKING_OPEN ? 'Book a call' : 'Get in touch', href: routes.kennismaken.en },
     ],
     legal: [
       { label: 'Privacy (Dutch)', href: '/privacy' },
@@ -368,7 +372,9 @@ const en: SiteCopy = {
     automatisering: { title: 'Automation & AI for SMEs | Tibbe', description: 'Automate recurring work and connect your systems. Tibbe helps with data handover, tasks and document processing. Talk through your process.' },
     webdevelopment: { title: 'Websites that move enquiries forward | Tibbe', description: 'A clear website, focused forms and a connection to your workflow. Tibbe builds websites for SMEs with several teams.' },
     appdevelopment: { title: 'Custom web apps and client portals | Tibbe', description: 'Bring files, tasks and documents together. Tibbe builds web apps and portals for staff and clients. Talk through what your team needs.' },
-    kennismaken: { title: 'Book an intro call | Tibbe', description: 'Talk to Kylian about where work gets stuck. Pick a time for an intro call about automation, your website or an app.' },
+    kennismaken: BOOKING_OPEN
+      ? { title: 'Book an intro call | Tibbe', description: 'Talk to Kylian about where work gets stuck. Pick a time for an intro call about automation, your website or an app.' }
+      : { title: 'Get in touch with Tibbe | Tibbe', description: 'Tell Kylian which work comes back every week. Email about automation, your website or an app.' },
   },
   work: {
     label: 'Work',

@@ -1,62 +1,51 @@
-import { ArrowUpRight, Check } from 'lucide-react'
-import { Navigation } from './website/Navigation'
-import { WebsiteMotionProvider } from './website/MotionProvider'
-import { MotionSurface } from './website/MotionSurface'
-import { SmoothScroll } from './website/SmoothScroll'
-import { SectionLabel } from './website/Primitives'
+import Image from 'next/image'
+import { ArrowUpRight } from 'lucide-react'
+import { ArtShell } from './art/ArtShell'
+import { Headline } from './art/Headline'
 import { Planner } from './website/Planner'
-import { Footer } from './Footer'
-import { CALENDLY_URL, EMAIL, getCopy, MAIL_URL, type Locale } from '@/content/copy'
-import '@/styles/premium-motion.css'
-import '@/styles/particle-visuals.css'
-import '@/styles/agency.css'
-import '@/styles/roll.css'
-import '@/styles/v6.css'
+import { getArt } from '@/content/art'
+import { BOOKING_OPEN, EMAIL, getCopy, MAIL_URL, type Locale } from '@/content/copy'
 
+/*
+  Artboard 16. Mail is the main action while mail is the available way to plan.
+  Once a working Calendly link is configured, the planner appears and mail becomes the alternative.
+*/
 export function KennismakenPage({ locale = 'nl' }: { locale?: Locale }) {
   const t = getCopy(locale)
+  const b = getArt(locale).book
   const k = t.kennismaken
   return (
-    <WebsiteMotionProvider locale={locale}>
-      <MotionSurface />
-      <SmoothScroll />
-      <a className="web-skip" href="#main-content">{t.ui.skip}</a>
-      <Navigation locale={locale} page="kennismaken" surface="solid" />
-      <main id="main-content" tabIndex={-1} className="v6-book">
-        <section className="web-container v6-book__grid" aria-labelledby="book-title">
-          <div className="v6-book__intro">
-            <SectionLabel>{k.label}</SectionLabel>
-            <h1 id="book-title">{k.title}</h1>
-            <p className="v6-lead">{k.intro}</p>
-            <h2 className="v6-book__sub">{k.agendaTitle}</h2>
-            <ul className="v6-checks">
-              {k.agenda.map(item => <li key={item}><Check size={16} aria-hidden="true" /> {item}</li>)}
-            </ul>
-            <div className="v6-book__alt">
-              <h2 className="v6-book__sub">{k.alt.title}</h2>
-              <p>{k.alt.copy}</p>
-              <a className="web-text-link" href={MAIL_URL}>{t.ui.mailKylian} <ArrowUpRight size={16} aria-hidden="true" /></a>
-              <p className="web-mono v6-book__mail">{EMAIL}</p>
-            </div>
-          </div>
-          <div className="v6-book__planner">
-            {CALENDLY_URL && (
+    <ArtShell locale={locale} page="kennismaken">
+      <section className="art-book" aria-labelledby="book-title">
+        <div className="web-container art-book__grid">
+          <figure className="art-book__portrait">
+            <Image src="/kylian-founder.jpg" alt={t.ui.portrait} width={1633} height={2449} priority sizes="(max-width: 960px) 90vw, 471px" />
+            <figcaption><strong>{b.name}</strong><span className="art-label">{b.role}</span></figcaption>
+          </figure>
+          <div className="art-book__copy">
+            <p className="art-label">{b.label}</p>
+            <Headline id="book-title" lines={b.lines} className="art-headline--book" />
+            <p className="art-body art-body--lg">{b.intro}</p>
+            <hr className="art-rule" />
+            {BOOKING_OPEN ? (
               <>
-                <h2 className="v6-book__sub">{k.planner.title}</h2>
-                <p>{k.planner.copy}</p>
+                <h2 className="art-book__sub">{b.plannerTitle}</h2>
+                <Planner locale={locale} />
+                <p className="art-book__fine">{k.planner.privacyBefore}<a href="/privacy">{k.planner.privacyLink}</a>.</p>
+                <p className="art-book__alt">
+                  <a className="art-link" href={MAIL_URL}>{t.ui.mailKylian} <ArrowUpRight size={18} aria-hidden="true" /></a>
+                  <span className="art-book__mail">{EMAIL}</span>
+                </p>
               </>
-            )}
-            <Planner locale={locale} />
-            {CALENDLY_URL && (
+            ) : (
               <>
-                <p className="v6-book__fine">{k.planner.privacyBefore}<a href="/privacy">{k.planner.privacyLink}</a>.</p>
-                <p className="v6-book__fine"><a href={MAIL_URL}>{k.planner.noTime}</a></p>
+                <a className="art-button" href={MAIL_URL}>{t.ui.mailKylian} <ArrowUpRight size={18} aria-hidden="true" /></a>
+                <p className="art-book__mail">{EMAIL}</p>
               </>
             )}
           </div>
-        </section>
-      </main>
-      <Footer locale={locale} />
-    </WebsiteMotionProvider>
+        </div>
+      </section>
+    </ArtShell>
   )
 }

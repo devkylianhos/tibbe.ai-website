@@ -7,8 +7,8 @@ import { getCopy, routes, type Locale, type PageKey } from '@/content/copy'
 
 /* Hash links are absolute (/#werk) so they work from every page. Native anchors on purpose:
    repeated clicks on the homepage keep scrolling to the section. */
-export function Navigation({ surface = 'overlay', locale = 'nl', page = 'home' }:
-  { homeLinks?: boolean; surface?: 'overlay' | 'solid'; locale?: Locale; page?: PageKey }) {
+export function Navigation({ surface = 'overlay', locale = 'nl', page = 'home', tone = 'ink' }:
+  { homeLinks?: boolean; surface?: 'overlay' | 'solid'; locale?: Locale; page?: PageKey; tone?: 'paper' | 'ink' }) {
   const t = getCopy(locale)
   const { ui, solutions } = t
   const primaryNav = t.nav
@@ -45,7 +45,7 @@ export function Navigation({ surface = 'overlay', locale = 'nl', page = 'home' }
 
   return (
     <header
-      className={`web-nav ${scrolled || surface === 'solid' ? 'web-nav--scrolled' : ''}`}
+      className={`web-nav web-nav--${tone} ${scrolled || surface === 'solid' ? 'web-nav--scrolled' : ''}`}
       onKeyDown={(event) => {
         if (event.key !== 'Escape') return
         if (menu) setMenu(false)
@@ -54,7 +54,7 @@ export function Navigation({ surface = 'overlay', locale = 'nl', page = 'home' }
     >
       <div className="web-container web-nav__inner">
         <a href={`${routes.home[locale]}#top`} aria-label={ui.home} className="web-brand" onClick={close}>
-          <Logo inverse />
+          <Logo inverse={tone === 'ink'} />
         </a>
         <nav aria-label={ui.mainNav} className="web-nav__desktop">
           <div className="nav-menu" ref={menuRef}
